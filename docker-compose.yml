@@ -1,0 +1,20 @@
+services:
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://growth:growth@db:5432/growth
+    depends_on: [db]
+  web:
+    build: ./frontend
+    ports: ["5173:80"]
+    depends_on: [api]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: growth
+      POSTGRES_PASSWORD: growth
+      POSTGRES_DB: growth
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes:
+  pgdata:
